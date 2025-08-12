@@ -1,4 +1,3 @@
-﻿// Tests/LandingPageTests.cs
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PlaywrightPractice.Pages;
 using System.Text.RegularExpressions;
@@ -51,6 +50,19 @@ namespace PlaywrightPractice.Tests
 
             await checkbox.UncheckAsync();
             Assert.IsFalse(await checkbox.IsCheckedAsync());
+
+            await Page.FillAsync("#name", "Raja");
+            Page.Dialog += async (_, dialog) =>
+            {
+                Assert.AreEqual("Hello Raja, share this practice page and share your knowledge", dialog.Message);
+                await dialog.AcceptAsync();
+            };
+            await Page.ClickAsync("#alertbtn");
+
+            var hoverBtn = Page.Locator("#mousehover");
+            await hoverBtn.HoverAsync();
+            await Page.Locator("a >> text=Top").ClickAsync();
+            Assert.IsTrue(Page.Url.Contains("#top"));
         }
     }
 }
